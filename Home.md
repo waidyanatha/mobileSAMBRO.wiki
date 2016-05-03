@@ -7,6 +7,31 @@
 * [Mobile SAMBRO Blueprint](http://eden.sahanafoundation.org/wiki/BluePrint/CAPMobileApp)
 
 ### Managing APK Release
-Finally, I managed to make the CI server (jenkins) automatically sign the release version of the app. That is, the files “android-release.apk” in the Dropbox are ready to be deployed to play store. Also, a named version “SAMBROmobile-version.apk” is provided, that is just a copy and kept for archiving purposes mainly, and intermediate installations.
+In order to upload an APK to Google Play Store, it needs to be
+1. signed
+2. aligned
 
-So, for putting up a new version on Google Play Store, the easiest way is to set the version number in config.xml to the next even number and then wait for the file with the appropriate version number in the dropbox folder (should take no longer than 3-4 minutes). That’s it. Alternatively, a Readme is provided along with the key and build recipe in the dropbox folder as well.
+This folder contains the necessary files to sign and align the APK.
+
+Using Cordova CLI
+-----------------
+Cordova can take care of signing the APK itself in the release build process.
+
+1. Copy sahana-release.keystore and release-signing.properties to platforms/android
+2. run "cordova build android --release"
+
+This will provide a signed and aligned version (android-release.apk).
+
+Manual signing and aligning
+---------------------------
+Use the tools "jarsigner" and "zipalign".
+
+1.	Execute 
+		
+		jarsigner -verbose -sigalg SHA1withRSA -digestalg SHA1 -keystore ~/release.keystore FILE.apk
+
+2. Execute
+		
+		zipalign -v 4 mobileSAMBRO-v1.apk mobileSAMBRO-v1-align.apk
+
+zipalign is often not in the path, find it in $ANDROID_HOME/build-tools/VERSIONNUMER/

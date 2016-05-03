@@ -12,7 +12,7 @@ In order to upload an APK to Google Play Store, it needs to be
 1. signed
 2. aligned
 
-This folder contains the necessary files to sign and align the APK.
+The easiest way to get a release-ready APK is to set the version number in config.xml to the next even number, push the changes and wait for the file with the appropriate version number in the dropbox folder (should take no longer than 3-4 minutes). Alternatively, the project dropbox folder contains the necessary files to sign and align the APK.
 
 #### Using Cordova CLI
 

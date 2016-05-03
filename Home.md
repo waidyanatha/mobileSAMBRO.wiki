@@ -8,13 +8,14 @@
 
 ### Managing APK Release
 In order to upload an APK to Google Play Store, it needs to be
+
 1. signed
 2. aligned
 
 This folder contains the necessary files to sign and align the APK.
 
-Using Cordova CLI
------------------
+#### Using Cordova CLI
+
 Cordova can take care of signing the APK itself in the release build process.
 
 1. Copy sahana-release.keystore and release-signing.properties to platforms/android
@@ -22,8 +23,8 @@ Cordova can take care of signing the APK itself in the release build process.
 
 This will provide a signed and aligned version (android-release.apk).
 
-Manual signing and aligning
----------------------------
+#### Manual signing and aligning
+
 Use the tools "jarsigner" and "zipalign".
 
 1.	Execute 
@@ -32,6 +33,6 @@ Use the tools "jarsigner" and "zipalign".
 
 2. Execute
 		
-		zipalign -v 4 mobileSAMBRO-v1.apk mobileSAMBRO-v1-align.apk
+		zipalign -v 4 FILE.apk newFILE.apk
 
 zipalign is often not in the path, find it in $ANDROID_HOME/build-tools/VERSIONNUMER/
